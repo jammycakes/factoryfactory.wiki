@@ -1,5 +1,3 @@
-Quick start
------------
 To get started, just add FactoryFactory to your application from NuGet:
 ```
 Install-Package FactoryFactory
