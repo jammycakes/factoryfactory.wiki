@@ -50,3 +50,27 @@ namespace ConsoleApp1
 ```
 There are more complex approaches that involve separately creating modules and a `Configuration` instance, but for many scenarios, the above simple approach should suffice.
 
+In ASP.NET Core
+---------------
+If you want to use FactoryFactory in an ASP.NET Core application, add the [FactoryFactory.AspNet.DependencyInjection](https://www.nuget.org/packages/FactoryFactory.AspNet.DependencyInjection/) to your project from NuGet:
+```
+Install-Package FactoryFactory.AspNet.DependencyInjection
+```
+You can then swap out the basic container for FactoryFactory simply by adding a call to `.UseFactoryFactory()` to your web host builder in `Program.cs`:
+```c#
+using FactoryFactory.AspNet.DependencyInjection;
+
+/* snip */
+
+public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
+    WebHost.CreateDefaultBuilder(args)
+        .UseFactoryFactory()
+        .UseStartup<Startup>();
+```
+You can then make use of the FactoryFactory-specific registration features by adding a `ConfigureContainer(Module...)` method to your `Startup.cs` file:
+```c#
+public void ConfigureContainer(Module module)
+{
+    module.Define<IClock>().As<Clock>().Singleton();
+}
+```
