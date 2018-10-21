@@ -28,16 +28,22 @@ Fourth, open generic classes can specify a generic implementation:
 ```
 module.Define(typeof(IRepository<>)).As(typeof(Repository<>));
 ```
-Finally, if a service is a concrete class (as opposed to an abstract class or an interface) with a public constructor, it does not need to be explicitly registered at all, but will be automatically resolved when requested:
+Fifth, if a service is a concrete class (as opposed to an abstract class or an interface) with a public constructor, it does not need to be explicitly registered at all, but will be automatically resolved when requested:
 ```
 // Program has not been explicitly registered.
 container.GetService<Program>().Run();
 ```
+
 There are one or two restrictions on what can and can not be registered. These are as follows:
 
  * Services must be reference types (`class` rather than `struct`).
  * Open generics can only be registered by type, not by instance or factory method.
  * Services that are registered by type must have a public constructor whose non-optional arguments all (recursively) meet these criteria.
+
+Finally, you can register one or more services from a .NET Core `IServiceCollection`:
+```
+module.Add(serviceCollection);
+```
 
 ## Specifying a constructor
 
