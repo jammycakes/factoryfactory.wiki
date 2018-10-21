@@ -70,3 +70,4 @@ public void ConfigureContainer(Module module)
     module.Define<IClock>().As<Clock>().Singleton();
 }
 ```
+Note that you can register services either in the usual `ConfigureServices(IServiceCollection)` method or in your new `ConfigureContainer(Module)` method. `ConfigureServices` will be called first, followed by `ConfigureContainer`.
