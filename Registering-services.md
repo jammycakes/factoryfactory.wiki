@@ -33,3 +33,22 @@ Finally, if a service is a concrete class (as opposed to an abstract class or an
 // Program has not been explicitly registered.
 container.GetService<Program>().Run();
 ```
+There are one or two restrictions on what can and can not be registered. These are as follows:
+
+ * Services must be reference types (`class` rather than `struct`).
+ * Open generics can only be registered by type, not by instance or factory method.
+ * Services that are registered by type must have a public constructor whose non-optional arguments all (recursively) meet these criteria.
+
+## Specifying a constructor
+
+When a service is registered by type, if its implementation has multiple public constructors, FactoryFactory will choose the one to use "greedily" -- i.e. the one with the most arguments that it knows how to resolve. This is as expected by the ASP.NET Core specifications. If two or more constructors have the same number of arguments, the result is undefined.
+
+It is possible to override this choice as follows. You can use `Resolve.From<T>()` to specify services that need to be resolved further by the IOC container, or you can specify any other values that you want to pass directly to the constructor. The result looks like this:
+
+```c#
+module.Define<IUsersService>().As(req => new UsersService(
+    Resolve.From<IUsersRepository>(),
+    new BcryptPasswordHasher(),
+    Environment.GetEnvironmentVariable("APPLICATION_SECRET_KEY")
+));
+```
