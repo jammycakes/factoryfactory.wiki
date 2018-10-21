@@ -43,12 +43,13 @@ There are one or two restrictions on what can and can not be registered. These a
 
 When a service is registered by type, if its implementation has multiple public constructors, FactoryFactory will choose the one to use "greedily" -- i.e. the one with the most arguments that it knows how to resolve. This is as expected by the ASP.NET Core specifications. If two or more constructors have the same number of arguments, the result is undefined.
 
-It is possible to override this choice as follows. You can use `Resolve.From<T>()` to specify services that need to be resolved further by the IOC container, or you can specify any other values that you want to pass directly to the constructor. The result looks like this:
+It is possible to override this choice using expression-based registration. You can use `Resolve.From<T>()` to specify services that need to be resolved further by the IOC container, or you can specify any other values that you want to pass directly to the constructor. The result looks like this:
 
 ```c#
+var passwordHasher = new BcryptHasher();
 module.Define<IUsersService>().As(req => new UsersService(
     Resolve.From<IUsersRepository>(),
-    new BcryptPasswordHasher(),
+    passwordHasher,
     Environment.GetEnvironmentVariable("APPLICATION_SECRET_KEY")
 ));
 ```
